@@ -1,0 +1,8 @@
+.git/**
+.gitignore
+.vscodeignore
+.DS_Store
+*.vsix
+node_modules/**
+plans/**
+AGENTS.md

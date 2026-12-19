@@ -1,0 +1,87 @@
+{
+  "name": "open-pdf-in-skim",
+  "displayName": "Open PDF in Skim",
+  "description": "Automatically opens clicked *.pdf files and links in Skim.app (or any configured macOS PDF viewer) instead of the IDE tab.",
+  "version": "2.0.0",
+  "publisher": "lalitaalaalitah",
+  "author": {
+    "name": "lalitaalaalitah",
+    "url": "https://www.lalitaalaalitah.com"
+  },
+  "license": "MIT",
+  "homepage": "https://www.lalitaalaalitah.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lalitaalaalitah/open-pdf-in-skim.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lalitaalaalitah/open-pdf-in-skim/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "pdf",
+    "skim",
+    "preview",
+    "viewer",
+    "external",
+    "macos",
+    "open"
+  ],
+  "activationEvents": [
+    "onCustomEditor:lalitaalaalitah.openPdfInSkim"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "package": "vsce package",
+    "publish:vsce": "vsce publish",
+    "publish:ovsx": "ovsx publish"
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "lalitaalaalitah.openPdfInSkim",
+        "displayName": "Open PDF in Skim",
+        "selector": [
+          {
+            "filenamePattern": "*.pdf"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "configuration": {
+      "title": "Open PDF in Skim",
+      "properties": {
+        "openPdfInSkim.appPath": {
+          "type": "string",
+          "default": "/Applications/Skim.app",
+          "description": "Path or name of the macOS PDF viewer application (e.g., '/Applications/Skim.app', '/Applications/Preview.app', or 'Skim')."
+        },
+        "openPdfInSkim.background": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open the PDF without bringing the viewer application to the foreground (passes -g to /usr/bin/open)."
+        },
+        "openPdfInSkim.extraArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Optional extra arguments passed to /usr/bin/open before the PDF file path."
+        },
+        "openPdfInSkim.closeDelayMs": {
+          "type": "number",
+          "default": 50,
+          "minimum": 0,
+          "description": "Delay in milliseconds before closing the placeholder editor tab after launching the viewer."
+        }
+      }
+    }
+  }
+}
